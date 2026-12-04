@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  html,
+  body,
+  header,
+  aside,
+  main,
+  section,
+  div,
+  nav,
+  button,
+  input,
+  textarea,
+  select {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(-4deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(18px) rotate(4deg); }
+}
+
+.anim-float-1 { animation: floatGentle 7.5s ease-in-out infinite; }
+.anim-float-2 { animation: floatMedium 9s ease-in-out infinite 0.6s; }
+.anim-float-3 { animation: floatReverse 8.2s ease-in-out infinite 1.2s; }
+.anim-float-4 { animation: floatGentle 10s ease-in-out infinite 2s; }
+.anim-float-5 { animation: floatReverse 9.4s ease-in-out infinite 1.8s; }
+.anim-float-6 { animation: floatMedium 8s ease-in-out infinite 2.5s; }
+
+.hero-mask {
+  mask-image: radial-gradient(circle at center, transparent 38%, black 72%);
+  -webkit-mask-image: radial-gradient(circle at center, transparent 38%, black 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-1,
+  .anim-float-2,
+  .anim-float-3,
+  .anim-float-4,
+  .anim-float-5,
+  .anim-float-6 {
+    animation: none !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mobile: keep form fields at 16px so iOS never zooms into a focused input. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
