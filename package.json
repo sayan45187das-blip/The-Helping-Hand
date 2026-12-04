@@ -1,0 +1,14 @@
+{
+  "name": "the-helping-hand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Helping Hand - Student Life Operating System (Multi-Page React SPA + Express + Supabase Postgres)",
+  "scripts": {
+    "dev:server": "node --watch server/src/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "test:api": "npm --prefix server run test:api"
+  }
+}
